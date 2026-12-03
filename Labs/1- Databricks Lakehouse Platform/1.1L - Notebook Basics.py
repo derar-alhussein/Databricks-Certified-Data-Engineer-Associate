@@ -2,6 +2,8 @@
 # MAGIC %md
 # MAGIC
 # MAGIC ## Lab: Get started with Databricks Notebook
+# MAGIC - **📚 Obsidian (`Ctrl+O`):** [[Aula 1.1 - Notebook Basics & dbutils]] · [[1-DEA]] · [[dbutils]]
+# MAGIC - **Protocolo 3 Níveis:** 1) Tente à mão (~2 min) → 2) Abra a dica em `<details>` ou busque a `[[Nota]]` no Obsidian → 3) Se travar de vez, registre em `[[Guia - Curso Derar Pratico]]`.
 # MAGIC
 
 # COMMAND ----------
@@ -24,6 +26,9 @@
 # MAGIC #### Q3 - Execute a Python code
 # MAGIC
 # MAGIC In the below cell, fill in the blank to print the result of adding the two variables x and y
+# MAGIC
+# MAGIC > 📚 **Revisar:** [[Aula 1.1 - Notebook Basics & dbutils]]
+# MAGIC > <details><summary>💡 Dica Nível 1 (Sem Spoiler)</summary>Use a função nativa do Python que imprime uma variável na saída padrão.</details>
 
 # COMMAND ----------
 
@@ -39,6 +44,9 @@ result = x + y
 # MAGIC #### Q4 - Execute a SQL cell
 # MAGIC
 # MAGIC Change the language in the below cell to execute the SQL statement
+# MAGIC
+# MAGIC > 📚 **Revisar:** [[Aula 1.1 - Notebook Basics & dbutils]] · [[1-DEA]]
+# MAGIC > <details><summary>💡 Dica Nível 1 (Sem Spoiler)</summary>Este notebook tem Python como linguagem padrão. Qual magic command na 1ª linha troca apenas esta célula para SQL?</details>
 
 # COMMAND ----------
 
@@ -68,6 +76,9 @@ SELECT 5 + 10
 # MAGIC > my_country = "France"
 # MAGIC 1. In the following cell, execute a %run command to include the **helper** notebook into this current notebook
 # MAGIC > **Hint**: use a dot (**.**) to refer to the current directory
+# MAGIC
+# MAGIC > 📚 **Revisar:** [[Aula 1.1 - Notebook Basics & dbutils]] · [[1-DEA]]
+# MAGIC > <details><summary>💡 Dica Nível 1 (Sem Spoiler)</summary>Um magic command de inclusão de notebook começa com <code>%</code> seguido de caminho relativo à pasta atual (<code>./nome_do_notebook</code>).</details>
 
 # COMMAND ----------
 

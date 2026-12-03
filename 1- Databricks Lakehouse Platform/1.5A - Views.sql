@@ -1,5 +1,17 @@
 -- Databricks notebook source
 -- MAGIC %md
+-- MAGIC # 👁️ Aula 1.5A — Views (Stored, Temp & Global Temp)
+-- MAGIC
+-- MAGIC - **📚 Obsidian (`Ctrl+O`):** [[Aula 1.5 - Views (Stored, Temp & Global Temp)]] · [[3-DEA]] · [[Atlas/Tecnologia/Databricks/Views|Views]] · [[Revisão-{1~5}-DEA]]
+-- MAGIC - **⚡ Lembrete-Relâmpago:**
+-- MAGIC   - **Stored View (`CREATE VIEW`):** persiste no Metastore/Catálogo (`isTemporary = false`), visível entre sessões e clusters.
+-- MAGIC   - **Temporary View (`CREATE TEMP VIEW`):** existe só na **SparkSession** atual (morre se der detach/restart no notebook ou trocar de notebook).
+-- MAGIC   - **Global Temporary View (`CREATE GLOBAL TEMP VIEW`):** fica no schema reservado `global_temp.<nome>`, compartilhada entre notebooks no **mesmo cluster clássico**, e morre ao reiniciar o cluster.
+-- MAGIC - **🎯 Prova (`main`) vs. Free Edition (`serverless-mode`):** **Global Temp Views NÃO são suportadas em Serverless Compute** (por isso estão comentadas abaixo), **mas caem na prova**! Memorize: consulta sempre com `global_temp.<view>` e `SHOW TABLES IN global_temp`.
+-- MAGIC
+-- MAGIC -- COMMAND ----------
+
+-- MAGIC %md
 -- MAGIC ## Preparing Sample Data
 
 -- COMMAND ----------

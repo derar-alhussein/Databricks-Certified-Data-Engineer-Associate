@@ -1,5 +1,18 @@
 -- Databricks notebook source
 -- MAGIC %md
+-- MAGIC # 🗄️ Aula 1.4 — Databases, Schemas & Managed vs. External Tables
+-- MAGIC
+-- MAGIC - **📚 Obsidian (`Ctrl+O`):** [[Aula 1.4 - Databases and Tables on Databricks]] · [[3-DEA]] · [[Metastore]] · [[Storage Underlying]] · [[Unity Catalog]] · [[Volumes, External Locations e Storage Credentials no Unity Catalog]]
+-- MAGIC - **⚡ Lembrete-Relâmpago:**
+-- MAGIC   - `CREATE DATABASE` ≡ `CREATE SCHEMA` (sinônimos no Spark SQL).
+-- MAGIC   - **Managed Table** (sem `LOCATION`): Databricks gerencia metadados **e** arquivos; `DROP TABLE` apaga **os dois**. (No Unity Catalog existe `UNDROP TABLE` por 7 dias).
+-- MAGIC   - **External Table** (com `LOCATION '...'`): Metastore guarda só o ponteiro; `DROP TABLE` apaga **só os metadados** (os arquivos no storage permanecem intactos).
+-- MAGIC   - Criar um Schema com `LOCATION` / `MANAGED LOCATION` redireciona onde todas as **Managed Tables** daquele schema serão salvas.
+-- MAGIC - **🎯 Prova (`main`) vs. Free Edition (`serverless-mode`):** No Free Edition, criar External Tables (`s3://<BUCKET>`) exige configurar uma **External Location** na AWS; se não tiver bucket S3 conectado, estude a parte de Managed Tables + Schemas aqui e revise External Tables nas notas do Obsidian.
+-- MAGIC
+-- MAGIC -- COMMAND ----------
+
+-- MAGIC %md
 -- MAGIC To create external tables in Databricks Express or Free Edition, you first need to set up a connection to an Amazon S3 bucket to store the table data.
 -- MAGIC
 -- MAGIC - Step 1: Create an S3 bucket in your AWS account
@@ -10,8 +23,9 @@
 
 -- MAGIC %md
 -- MAGIC ## Managed Tables
-
--- COMMAND ----------
+-- MAGIC > 📚 **Obsidian:** [[3-DEA]] · [[Metastore]] — Sem cláusula `LOCATION` na tabela = **Managed Table**.
+-- MAGIC
+-- MAGIC -- COMMAND ----------
 
 CREATE CATALOG IF NOT EXISTS demo_cat
 MANAGED LOCATION 's3://<BUCKET>';
@@ -35,8 +49,9 @@ DESCRIBE EXTENDED managed_default
 -- MAGIC %md
 -- MAGIC
 -- MAGIC ## External Tables
-
--- COMMAND ----------
+-- MAGIC > 📚 **Obsidian:** [[Volumes, External Locations e Storage Credentials no Unity Catalog]] · [[Storage Underlying]] — Com `LOCATION '...'` = **External Table** (`DROP TABLE` preserva os arquivos).
+-- MAGIC
+-- MAGIC -- COMMAND ----------
 
 CREATE TABLE external_default
   (width INT, length INT, height INT)
